@@ -2,11 +2,90 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fix for base styles reset */
+/* The palette comes from the AuAg mark: gold, silver and black.
+   Gold is reserved for the voice assistant and for unread mail. */
+:root {
+  color-scheme: light;
+  --canvas: 233 236 237;
+  --surface: 255 255 255;
+  --hover: 244 246 246;
+  --line: 217 221 223;
+  --text: 22 23 26;
+  --muted: 91 97 102;
+  --gold: 226 178 62;
+  --gold-text: 133 95 15;
+  --gold-wash: 251 244 225;
+  --silver: 201 206 209;
+  --ink: 22 23 26;
+  --bar: 22 23 26;
+  --bar-line: 22 23 26;
+  --primary: 22 23 26;
+  --primary-text: 255 255 255;
+  --danger: 176 42 32;
+  --danger-wash: 252 237 235;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --canvas: 14 15 17;
+    --surface: 22 24 27;
+    --hover: 31 33 37;
+    --line: 45 48 53;
+    --text: 235 237 238;
+    --muted: 157 163 168;
+    --gold-text: 230 190 92;
+    --gold-wash: 45 38 22;
+    --bar: 35 37 41;
+    --bar-line: 58 62 68;
+    --primary: 226 230 232;
+    --primary-text: 22 23 26;
+    --danger: 240 138 128;
+    --danger-wash: 56 27 25;
+  }
+}
+
 @layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas text-text font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-gold;
+  }
+  /* These containers show focus themselves. */
+  .focus-host :focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  .icon-btn {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-hover hover:text-text disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-text hover:bg-primary/85;
+  }
+  .btn-quiet {
+    @apply btn border border-line bg-surface text-text hover:bg-hover;
+  }
+  .popover {
+    @apply absolute z-30 rounded-xl border border-line bg-surface p-1.5 shadow-xl shadow-black/10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
