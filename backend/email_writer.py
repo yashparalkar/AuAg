@@ -18,7 +18,7 @@ SCHEMA = ai.obj(
 SYSTEM_PROMPT = """You write emails for a voice assistant. You get an instruction (often transcribed speech, so tolerate small errors), the current draft, and sometimes the email being replied to. Return the full updated draft.
 
 People (to, cc, bcc)
-- List only people the instruction asks to add. Use empty lists if it names nobody new.
+- List only people the instruction asks to add. Everyone already on the draft is kept automatically, so never repeat them. If it names nobody new, all three lists are empty.
 - name: the personal name, without titles. email: only if an address was spoken or typed. relation: a short lowercase noun such as manager, professor, client, friend, but only when stated ("my manager").
 - Someone merely mentioned ("tell Sam that Priya is away") is not a recipient.
 - Never take recipients from the email being replied to.
@@ -42,7 +42,7 @@ def write_email(instruction, draft, sender_name, reply_to=None):
         "instruction": instruction,
         "sender_name": sender_name,
         "draft": {
-            "to": draft.get("to") or [],
+            **{field: draft.get(field) or [] for field in ("to", "cc", "bcc")},
             "subject": draft.get("subject") or "",
             "body": draft.get("body") or "",
         },

@@ -35,7 +35,7 @@ def ask(system, user, name, schema):
 
 
 def _request(system, user, schema, response_format):
-    # No temperature: reasoning models such as gpt-5-nano reject it.
+    # No temperature: reasoning models reject it.
     response = _client().chat.completions.create(
         model=config.AI_MODEL,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],

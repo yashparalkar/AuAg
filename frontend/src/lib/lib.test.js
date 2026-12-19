@@ -100,6 +100,17 @@ describe('drafts', () => {
     expect(next).toMatchObject({ subject: 'Re: Plans', body: 'New', previous: { body: 'Old' }, heard: 'say yes' });
   });
 
+  test('people the assistant repeats are not added or questioned again', () => {
+    const priyas = [{ name: 'Priya Shah', email: 'shah@x.com' }, { name: 'Priya Nair', email: 'nair@x.com' }];
+    const draft = { ...emptyDraft(), to: [{ ...priyas[1], relation: null }, { name: 'Zed Quill', email: 'zed@x.com' }] };
+    const people = (...to) => ({ subject: 'S', body: 'B', people: { to, cc: [], bcc: [] } });
+    const person = (label, matches) => ({ label, relation: null, matches });
+    const same = applyAssistant(draft, people(person('Priya', priyas), person('Zed', [])), 'shorter');
+    expect(same.to).toEqual(draft.to);
+    const added = applyAssistant(draft, people(person('Priya Shah', [priyas[0]]), person('Ana', [])), 'add them');
+    expect(added.to.slice(2)).toEqual([{ ...priyas[0], relation: null }, person('Ana', [])]);
+  });
+
   test('are kept per account, and only when they hold something', () => {
     const sendAt = new Date(2026, 5, 1);
     saveDraft('me@x.com', { ...emptyDraft(), body: 'Hello', sendAt, files: [{ name: 'a' }] });

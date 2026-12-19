@@ -58,6 +58,19 @@ export const forwardDraft = (message) => ({
   quoted: quoteForward(message),
 });
 
+const words = (text) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+
+/**
+ * Is this person already in the list? Models often repeat existing recipients, and
+ * "Priya" must not reopen the question of which Priya once it has been answered.
+ */
+const isListed = (list, { label, matches }) =>
+  list.some((person) => {
+    if (person.email && matches.some((match) => samePerson(match, person))) return true;
+    const known = words(`${person.name || ''} ${person.email || person.label} ${person.relation || ''}`);
+    return words(label).length > 0 && words(label).every((word) => known.includes(word));
+  });
+
 /** Merge what the assistant returned into the draft. */
 export function applyAssistant(draft, result, heard) {
   const next = { ...draft, heard, previous: { subject: draft.subject, body: draft.body } };
@@ -66,18 +79,11 @@ export function applyAssistant(draft, result, heard) {
   if (!draft.replyTo && result.subject) next.subject = result.subject;
 
   ['to', 'cc', 'bcc'].forEach((field) => {
-    const added = result.people[field].map(({ label, relation, matches }) =>
-      matches.length === 1 ? { ...matches[0], relation } : { label, relation, matches }
-    );
-    next[field] = added.reduce(
-      (list, person) =>
-        list.some((p) =>
-          person.email ? p.email && samePerson(p, person) : p.label && p.label === person.label
-        )
-          ? list
-          : [...list, person],
-      draft[field]
-    );
+    next[field] = result.people[field].reduce((list, person) => {
+      if (isListed(list, person)) return list;
+      const { relation, matches } = person;
+      return [...list, matches.length === 1 ? { ...matches[0], relation } : person];
+    }, draft[field]);
   });
   return next;
 }

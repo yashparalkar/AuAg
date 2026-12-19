@@ -27,11 +27,11 @@ ALLOWED_ORIGINS = sorted({FRONTEND_URL, *_list("ALLOWED_ORIGINS", "http://localh
 if os.getenv("AICREDITS_API_KEY"):
     AI_API_KEY = os.environ["AICREDITS_API_KEY"]
     AI_BASE_URL = os.getenv("AICREDITS_BASE_URL", "https://api.aicredits.in/v1")
-    AI_MODEL = os.getenv("AI_MODEL", "openai/gpt-5-nano")
+    AI_MODEL = os.getenv("AI_MODEL", "openai/gpt-6-luna")
 else:
     AI_API_KEY = os.getenv("OPENAI_API_KEY")
     AI_BASE_URL = None
-    AI_MODEL = os.getenv("AI_MODEL", "gpt-4.1-nano")
+    AI_MODEL = os.getenv("AI_MODEL", "gpt-6-luna")
 
 # Gmail refuses messages over 25 MB, so there is no point accepting more.
 MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024

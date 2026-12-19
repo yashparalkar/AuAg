@@ -169,11 +169,12 @@ export default function Mail({ user, onSignOut }) {
   const instruct = async (instruction) => {
     const target = composing && draft ? draft : opened.message ? replyDraft(opened.message, user.email) : emptyDraft();
     if (target !== draft) openDraft(target);
+    const names = (people) => people.map((p) => p.name || p.email || p.label);
     setIsWriting(true);
     try {
       const result = await api.writeDraft({
         instruction,
-        draft: { to: target.to.map((p) => p.name || p.email || p.label), subject: target.subject, body: target.body },
+        draft: { to: names(target.to), cc: names(target.cc), bcc: names(target.bcc), subject: target.subject, body: target.body },
         replyTo: target.replyTo && {
           from: target.replyTo.from,
           subject: target.replyTo.subject,

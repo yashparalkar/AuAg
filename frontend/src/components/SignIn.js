@@ -25,7 +25,7 @@ function Demonstration() {
       </div>
       <div className="flex items-end bg-[#16171a] p-8 xl:p-10">
         <p className="text-balance text-2xl font-medium leading-snug text-[#eef0f1] xl:text-[28px]">
-          “Tell my manager I’m out Monday to Wednesday, and that Bo is covering.”
+          “Tell Priya I’m out Monday to Wednesday, and that Bo is covering.”
         </p>
       </div>
       <div className="bg-[#16171a]" />
@@ -65,7 +65,7 @@ export default function SignIn({ notice }) {
             <p>
               Google will warn that this app isn’t verified, because it’s an academic project. To continue, choose <b className="font-semibold text-text">Advanced</b>, then the “Go to” link.
             </p>
-            <p>Your recordings are transcribed by AssemblyAI. Emails go to OpenAI, through AICredits, only when you ask for a draft, reply or summary.</p>
+            <p>Your recordings are transcribed by AssemblyAI. Emails go to OpenAI, directly or through AICredits, only when you ask for a draft, reply or summary.</p>
           </div>
         </div>
       </div>

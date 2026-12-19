@@ -117,8 +117,8 @@ def test_falls_back_when_the_model_lacks_strict_schemas(client, google, monkeypa
 
 
 @pytest.mark.parametrize("env, expected", [
-    ({"AICREDITS_API_KEY": "a", "OPENAI_API_KEY": "o"}, ("a", "https://api.aicredits.in/v1", "openai/gpt-5-nano")),
-    ({"OPENAI_API_KEY": "o"}, ("o", None, "gpt-4.1-nano")),
+    ({"AICREDITS_API_KEY": "a", "OPENAI_API_KEY": "o"}, ("a", "https://api.aicredits.in/v1", "openai/gpt-6-luna")),
+    ({"OPENAI_API_KEY": "o"}, ("o", None, "gpt-6-luna")),
 ])
 def test_chooses_the_ai_provider_from_the_keys(monkeypatch, env, expected):
     import runpy

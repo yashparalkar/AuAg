@@ -32,7 +32,7 @@ This is an academic project, so Google shows an "unverified app" warning. Choose
 ### Your data
 
 - Email stays in Gmail. The server fetches it when you open it and doesn't keep a copy.
-- Recordings go to AssemblyAI to be transcribed. Text goes to OpenAI, through AICredits, only when you ask for a draft, reply or summary.
+- Recordings go to AssemblyAI to be transcribed. Text goes to OpenAI, directly or through AICredits, only when you ask for a draft, reply or summary.
 - Firestore stores your name and email address, the relationships you've mentioned, and, for scheduled emails, the recipient, subject, send time and an encrypted Google token. The token is deleted once the email is sent, cancelled or fails.
 
 You can revoke access at any time in your Google Account settings.
