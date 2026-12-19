@@ -1,22 +1,26 @@
-import threading
-import time
-import assemblyai as aai
+"""Speech to text with AssemblyAI."""
+import logging
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
+import assemblyai as aai
 
-# aai.settings.api_key = os.getenv("ASSEMBLYAI_API_KEY")
-aai.settings.api_key = os.environ.get("ASSEMBLYAI_API_KEY")
+from errors import ApiError
+
+log = logging.getLogger(__name__)
 
 
-def transcribe(audio_file: str) -> str:
-    config = aai.TranscriptionConfig(
-        speech_models=["universal"]
-    )
-    transcript = aai.Transcriber(config=config).transcribe(audio_file)
+def transcribe(audio_path):
+    if not os.getenv("ASSEMBLYAI_API_KEY"):
+        raise ApiError("Voice input isn't configured on the server.", 503)
+    aai.settings.api_key = os.environ["ASSEMBLYAI_API_KEY"]
 
-    if transcript.status == "error":
-        raise RuntimeError(transcript.error)
+    config = aai.TranscriptionConfig(speech_models=["universal"])
+    transcript = aai.Transcriber(config=config).transcribe(audio_path)
+    if transcript.status == aai.TranscriptStatus.error:
+        log.error("Transcription failed: %s", transcript.error)
+        raise ApiError("That recording couldn't be transcribed. Please try again.", 502)
 
-    return transcript.text
+    text = (transcript.text or "").strip()
+    if not text:
+        raise ApiError("No speech was heard in that recording. Please try again.", 422)
+    return text

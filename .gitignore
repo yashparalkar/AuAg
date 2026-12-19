@@ -39,6 +39,7 @@ google-console/
 token.json
 credentials.json
 credentials1.json
+firebase_credentials.json
 
 # --------------------
 # Backend environment files
